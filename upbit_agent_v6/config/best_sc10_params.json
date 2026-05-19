@@ -1,0 +1,24 @@
+{
+  "updated_ts": 1778147132.363425,
+  "updated_kst": "2026-05-07 18:45:32",
+  "source_scenario": "SC10_MTF_TREND_ENTRY_W1_W2",
+  "sample_n": 25,
+  "shadow_ev_per_trade": 103.69,
+  "shadow_win_rate": 0.36,
+  "enabled": true,
+  "entry": {
+    "pct_1h_min": 0.005,
+    "rvi_min": 0.8,
+    "max_spread_pct": 0.005
+  },
+  "exit": {
+    "tp_pct": 0.0203,
+    "sl_pct": 0.012,
+    "trailing_start_pct": 0.008,
+    "trailing_stop_pct": 0.006,
+    "max_hold_sec": 1296.0,
+    "time_stop_max_pnl_pct": 0.008
+  },
+  "cooldown_sec": 300.0,
+  "allowed_hours": "1,2,5,6,9,10,11,14,16,18,19"
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.risktaking.trade-ledger.daily</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>ROOT="/Users/kimminkyu/Desktop/MAIN/AGENT/Risk_Taking_agent_Upbit_ver1"; ENV_NAME="Investment_agent"; [[ -f "$HOME/.zprofile" ]] &amp;&amp; source "$HOME/.zprofile" || true; [[ -f "$HOME/.zshrc" ]] &amp;&amp; source "$HOME/.zshrc" || true; if command -v conda &gt;/dev/null 2&gt;&amp;1; then conda activate "$ENV_NAME" || true; fi; cd "$ROOT"; export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"; PY_BIN="$(command -v python || command -v python3 || true)"; if [[ -z "$PY_BIN" ]]; then echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) [error] python not found" &gt;&gt; /tmp/com.risktaking.trade-ledger.daily.err.log; exit 127; fi; "$PY_BIN" scripts/generate_trade_ledger.py</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/kimminkyu/Desktop/MAIN/AGENT/Risk_Taking_agent_Upbit_ver1</string>
+
+  <!-- KST 00:05 실행 = UTC 전날 15:05 -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>15</integer>
+    <key>Minute</key>
+    <integer>5</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/com.risktaking.trade-ledger.daily.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/com.risktaking.trade-ledger.daily.err.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

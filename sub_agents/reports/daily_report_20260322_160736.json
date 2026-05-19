@@ -1,0 +1,97 @@
+{
+  "orchestrator_timestamp": "2026-03-22T16:07:36.054646+00:00",
+  "pipeline_elapsed_sec": 41.2,
+  "health_score": {
+    "total_score": 73.0,
+    "max_score": 100,
+    "recommended_mode": "WARNING",
+    "breakdown": {
+      "ml_score": {
+        "score": 30.0,
+        "max": 30,
+        "deductions": []
+      },
+      "trading_score": {
+        "score": 23.0,
+        "max": 40,
+        "deductions": [
+          "승률=0.0% (기준 35% 미만, -15점)",
+          "Net PnL=-2,278 KRW (손실, -2점)"
+        ]
+      },
+      "risk_score": {
+        "score": 20.0,
+        "max": 30,
+        "deductions": [
+          "이상거래 2건 감지 (-10점)"
+        ]
+      }
+    }
+  },
+  "report_json": {
+    "report_date": "2026년 03월 22일 (KST 16:08)",
+    "executive_summary": "시스템은 WARNING 모드로, 승률 0% 및 이상거래 2건으로 인해 즉각적인 전략 재검토가 필요합니다.",
+    "system_health": {
+      "score": 73.0,
+      "mode": "WARNING",
+      "status_emoji": "🟡"
+    },
+    "key_metrics": {
+      "model_auc": 0.6549,
+      "24h_win_rate_pct": 0.0,
+      "24h_net_pnl_krw": -2278.0,
+      "24h_trades": 1,
+      "anomaly_count": 2
+    },
+    "top_3_action_items": [
+      {
+        "priority": 1,
+        "action": "즉시 모델 재학습 트리거",
+        "reason": "AUC가 0.5471로 하락하여 긴급 재학습 필요",
+        "urgency": "IMMEDIATE"
+      },
+      {
+        "priority": 2,
+        "action": "19시 손실 패턴 분석",
+        "reason": "19시 블록에서 손실 발생",
+        "urgency": "TODAY"
+      },
+      {
+        "priority": 3,
+        "action": "거래 전략 재검토",
+        "reason": "승률 0% 및 Net PnL -2278 KRW",
+        "urgency": "THIS_WEEK"
+      }
+    ],
+    "risk_alerts": [
+      "즉시 거래 중단 검토 필요",
+      "이상 거래 패턴 모니터링 강화"
+    ],
+    "next_24h_strategy": "WARNING 모드 유지하며, 거래 전략 및 리스크 관리 방안 점검 필요.",
+    "ml_insight": "모델 AUC는 0.6549로 양호하나, 재학습이 필요합니다.",
+    "trading_insight": "24시간 동안 승률 0%로, 거래 성과가 매우 저조합니다.",
+    "ledger_insight": "24시간 동안 이상거래 2건이 감지되었습니다."
+  },
+  "ml_context_summary": {
+    "active_model_auc": 0.6548959827833574,
+    "active_model_win_rate": 22.268907563025213,
+    "active_model_net_pnl": 9676.96441437239,
+    "rejected_models_count": 10,
+    "latest_dataset_rows": 313
+  },
+  "data_metrics": {
+    "24h_trades": 1,
+    "24h_win_rate_pct": 0.0,
+    "24h_net_pnl_krw": -2278.0,
+    "24h_estimated_mdd_krw": 2278.0,
+    "active_positions": 1
+  },
+  "ledger_summary": {
+    "24h_total_trades": 2,
+    "24h_gross_pnl_krw": -4655.0,
+    "24h_fee_krw": 192.0,
+    "24h_net_pnl_krw": -4847.0,
+    "24h_sell_fail_count": 0,
+    "anomaly_count": 2
+  }
+}

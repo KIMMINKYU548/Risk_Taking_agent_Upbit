@@ -1,0 +1,147 @@
+# ============================================
+# 🚨 보안 - 절대 업로드 금지
+# ============================================
+.env
+.env.*
+*.key
+*.pem
+secrets/
+credentials*.json
+*.token
+
+# 자격증명/키 인벤토리 (평문 저장된 API 키, 계좌번호 포함)
+infra/security/
+**/credential_inventory*
+**/credentials_inventory*
+*credential*
+*secrets*
+
+# ============================================
+# Python 캐시 / 빌드
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+.pycache_local/
+.pycache_tmp/
+
+# ============================================
+# 가상 환경
+# ============================================
+venv/
+env/
+ENV/
+.venv/
+
+# ============================================
+# 로그 / 런타임 데이터 (용량 크고 개인 거래기록 포함)
+# ============================================
+*.log
+*.log.*
+nohup_agent*.log
+nohup_monitor*.log
+nohup.out
+.nohup_*.icloud
+logs/
+**/logs/
+*.jsonl
+**/*.jsonl
+
+# 외장하드 가리키는 심볼릭 링크 (분리 시 깨짐)
+Monitoring_agent/logs 2
+Monitoring_agent/logs 3
+upbit_agent_v6/logs 2
+upbit_agent_v6/logs 3
+**/logs\ 2
+**/logs\ 3
+
+# ============================================
+# 개인 거래 기록 / 분석 결과물
+# ============================================
+trade_history.csv
+trade_history*.csv
+closed_orders.jsonl
+**/trade_history*.csv
+**/closed_orders.jsonl
+docs/trade_ledger/trade_ledger.csv
+**/trade_ledger.csv
+
+# ============================================
+# 학습 모델 / 데이터 (용량 큼)
+# ============================================
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+*.ckpt
+data/
+models/
+*.parquet
+
+# ============================================
+# 테스트 / 캐시
+# ============================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.cache/
+
+# ============================================
+# IDE / OS
+# ============================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+*~
+
+# ============================================
+# Cursor / Agent 작업물
+# ============================================
+agent-transcripts/
+terminals/
+.health_check.lock
+.gitignore.backup_*
+
+# ============================================
+# Jupyter
+# ============================================
+.ipynb_checkpoints/
+
+# ============================================
+# 외장하드 / OS 메타
+# ============================================
+$RECYCLE.BIN/
+desktop.ini
+
+# ============================================
+# 백업 파일
+# ============================================
+*.backup
+*.bak
+*.orig
+
+# ============================================
+# 이 repo와 무관한 다른 프로젝트 파일
+# ============================================
+한국투자증권_오픈API*.csv

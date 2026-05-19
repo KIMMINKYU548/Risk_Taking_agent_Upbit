@@ -1,0 +1,38 @@
+{
+  "ts": 1772724013.353285,
+  "datetime": "2026-03-06 00:20:13",
+  "dry_run": true,
+  "overall": {
+    "n": 101,
+    "win_rate_pct": 46.53465346534654,
+    "avg_sum_exit_pnl_pct": 0.05319303457675669,
+    "net_pnl_krw_sum": -38137.54323997374,
+    "stop_loss_ratio": 0.5445544554455446
+  },
+  "final_changes": {
+    "pullback-entry-rvi-max": {
+      "sh_flag": "--pullback-entry-rvi-max",
+      "old": 10.0,
+      "new": 8.5,
+      "rationale": "best_band_hi=5.4293 → pullback-entry-rvi-max=5.4293"
+    },
+    "pullback-entry-pa-min": {
+      "sh_flag": "--pullback-entry-pa-min",
+      "old": 0.00031,
+      "new": 0.00032669165695916084,
+      "rationale": "worst_band_hi=0.000311 → pullback-entry-pa-min=0.000327"
+    },
+    "pullback-imbalance-max": {
+      "sh_flag": "--pullback-imbalance-max",
+      "old": 24.0,
+      "new": 24.982008065921995,
+      "rationale": "worst_band_lo=23.7924 → pullback-imbalance-max=24.9820"
+    },
+    "pullback-entry-pct-change-min": {
+      "sh_flag": "--pullback-entry-pct-change-min",
+      "old": 0.004,
+      "new": 0.0046,
+      "rationale": "worst_band_hi=0.007429 → pullback-entry-pct-change-min=0.007801"
+    }
+  }
+}

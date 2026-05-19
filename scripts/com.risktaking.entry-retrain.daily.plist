@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.risktaking.entry-retrain.daily</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>ROOT="/Users/kimminkyu/Desktop/MAIN/AGENT/Risk_Taking_agent_Upbit_ver1"; ENV_NAME="Investment_agent"; [[ -f "$HOME/.zprofile" ]] &amp;&amp; source "$HOME/.zprofile" || true; [[ -f "$HOME/.zshrc" ]] &amp;&amp; source "$HOME/.zshrc" || true; if command -v conda &gt;/dev/null 2&gt;&amp;1; then conda activate "$ENV_NAME" || true; fi; cd "$ROOT"; export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"; PY_BIN="$(command -v python || command -v python3 || true)"; if [[ -z "$PY_BIN" ]]; then echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) [error] python not found after shell init" &gt;&gt; /tmp/com.risktaking.entry-retrain.daily.err.log; exit 127; fi; "$PY_BIN" scripts/retrain_entry_pipeline.py --hours 72 --max-markets 100 --min-24h-value-krw 3000000000 --minutes-per-market 4320 --max-candidates-per-market 1500 --candidate-min-gap-sec 20 --weak-sources decision_skip --default-unknown-trigger pullback --weak-weight 0.25 --allowed-triggers pullback --auc-min 0.55 --auc-drop-max 0.015 --min-test-rows 80</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/kimminkyu/Desktop/MAIN/AGENT/Risk_Taking_agent_Upbit_ver1</string>
+
+  <!-- KST 06:25 daily -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>6</integer>
+    <key>Minute</key>
+    <integer>25</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/com.risktaking.entry-retrain.daily.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/com.risktaking.entry-retrain.daily.err.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
+

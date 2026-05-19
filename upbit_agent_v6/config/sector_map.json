@@ -1,0 +1,17 @@
+{
+  "KRW-AAVE": "DEFI",
+  "KRW-COMP": "DEFI",
+  "KRW-SXP": "DEFI",
+  "KRW-PENDLE": "DEFI",
+  "KRW-COW": "DEFI",
+  "KRW-STX": "BTC_ECO",
+  "KRW-CTC": "BTC_ECO",
+  "KRW-AQT": "AI",
+  "KRW-FET": "AI",
+  "KRW-PYTH": "INFRA",
+  "KRW-ATH": "L2",
+  "KRW-TOKAMAK": "L2",
+  "KRW-WAVES": "L1",
+  "KRW-QKC": "L1",
+  "KRW-ZK": "L2"
+}
